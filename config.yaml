@@ -1,0 +1,68 @@
+# ============================================
+# PriceTracker - Configuration
+# ============================================
+#
+# This file defines which products to track and how the bot behaves.
+# Secrets (passwords, tokens) go in .env, NOT here.
+#
+# Supported sites: Amazon (.fr/.com/.de/.co.uk), eBay (.fr/.com), Leboncoin
+#
+
+# ---- Products to track ----
+# Each product needs:
+#   - name:         A friendly name (shown in alerts and CLI)
+#   - url:          Direct link to the product page
+#   - target_price: You'll be alerted when the price drops below this value
+#   - currency:     EUR, USD, or GBP (default: EUR)
+#
+# To add a new product, copy one of the blocks below and change the values.
+
+products:
+  - name: "Sony WH-1000XM5 Headphones"
+    url: "https://www.amazon.fr/dp/B0BX4SWGXK"
+    target_price: 280.00
+    currency: "EUR"
+
+  - name: "MacBook Air M2 13 pouces"
+    url: "https://www.ebay.fr/itm/123456789"
+    target_price: 950.00
+    currency: "EUR"
+
+  - name: "iPhone 14 Pro"
+    url: "https://www.leboncoin.fr/telephones/2345678901.htm"
+    target_price: 700.00
+    currency: "EUR"
+
+# ---- Scraping behavior ----
+# These settings control how the bot interacts with websites.
+# Be respectful: higher delays = less chance of being blocked.
+
+scraping:
+  delay_between_requests: 3        # Seconds to wait between each product (polite scraping)
+  max_retries: 3                   # How many times to retry if a scrape fails
+  timeout: 30                      # Max seconds to wait for a page to load
+  user_agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+
+# ---- Notification preferences ----
+# Control WHEN you receive alerts.
+# The actual credentials (SMTP, Telegram) are in the .env file.
+
+notifications:
+  email:
+    enabled: true                  # Set to false to disable email alerts entirely
+    on_price_drop: true            # Alert when price goes down (but hasn't hit target)
+    on_price_change: false         # Alert on ANY price change (up or down) - can be noisy
+    daily_summary: true            # Receive a recap email every day (see cron setup)
+  telegram:
+    enabled: true                  # Set to false to disable Telegram alerts
+    on_price_drop: true
+    on_price_change: false
+    daily_summary: true
+
+# ---- Storage ----
+# Where the price history database and CSV exports are stored.
+# Paths are relative to the project root.
+
+storage:
+  database_path: "data/prices.db"  # SQLite database file
+  export_path: "data/exports"      # Directory for CSV exports
